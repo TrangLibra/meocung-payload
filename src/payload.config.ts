@@ -21,6 +21,19 @@ function formatSlug(val: string): string {
 export default buildConfig({
   admin: {
     user: 'users',
+    livePreview: {
+      url: ({ globalConfig }) => {
+        const base = process.env.STOREFRONT_URL || 'https://meocung-ecommerce-seven.vercel.app';
+        if (globalConfig?.slug === 'page-products') return `${base}/products`;
+        if (globalConfig?.slug === 'page-news') return `${base}/tin-tuc`;
+        return base;
+      },
+      globals: ['site-settings', 'home-hero', 'home-products', 'home-news', 'page-products', 'page-news'],
+      breakpoints: [
+        { label: 'Mobile', name: 'mobile', width: 375, height: 667 },
+        { label: 'Desktop', name: 'desktop', width: 1440, height: 900 },
+      ],
+    },
     meta: {
       titleSuffix: '- Mèo Cưng CMS',
       favicon: '/favicon.ico',

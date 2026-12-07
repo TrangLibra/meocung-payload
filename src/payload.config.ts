@@ -582,30 +582,6 @@ export default buildConfig({
             },
           ],
         },
-        {
-          name: 'homeHeroTitle',
-          type: 'text',
-          label: 'Trang Chủ: Tiêu đề Hero Banner',
-          defaultValue: 'Thức Ăn & Cẩm Nang Chăm Sóc Mèo Cưng Hoàn Hảo',
-        },
-        {
-          name: 'homeProductsPerCat',
-          type: 'number',
-          label: 'Trang Chủ: Số sản phẩm mỗi danh mục (1-20)',
-          defaultValue: 4,
-        },
-        {
-          name: 'homeBlogCount',
-          type: 'number',
-          label: 'Trang Chủ: Số bài viết hiển thị (1-12)',
-          defaultValue: 4,
-        },
-        {
-          name: 'homePromoTitle',
-          type: 'text',
-          label: 'Trang Chủ: Tiêu đề Banner Quảng Cáo cuối mục Tin tức',
-          defaultValue: 'Săn Deal Hạt, Pate & Phụ Kiện Chính Hãng — Giao Hỏa Tốc 2H!',
-        },
       ],
     },
     {

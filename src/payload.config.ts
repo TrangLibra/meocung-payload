@@ -510,6 +510,21 @@ export default buildConfig({
           defaultValue: 'Mèo Cưng - Hệ thống phân phối thức ăn & cẩm nang chăm sóc mèo hàng đầu TP.HCM • Giao hàng hỏa tốc 2H!',
         },
         {
+          name: 'shippingBadge',
+          type: 'text',
+          label: 'Nhãn giao hàng bên phải Navbar',
+          defaultValue: 'Giao nhanh 2h tại TP.HCM',
+        },
+        {
+          name: 'navbarLinks',
+          type: 'array',
+          label: 'Các mục trên thanh Navbar',
+          fields: [
+            { name: 'label', type: 'text', label: 'Tên hiển thị', required: true },
+            { name: 'href', type: 'text', label: 'Đường dẫn (VD: /products)', required: true },
+          ],
+        },
+        {
           name: 'hotline',
           type: 'text',
           label: 'Số điện thoại Hotline',

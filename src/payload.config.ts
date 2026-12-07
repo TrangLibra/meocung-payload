@@ -555,6 +555,34 @@ export default buildConfig({
           defaultValue: '© 2026 Mèo Cưng. Bản quyền thuộc về Mèo Cưng Storefront.',
         },
         {
+          name: 'footerColumns',
+          type: 'array',
+          label: 'Các cột Footer (Kéo thả để đổi vị trí trái/phải)',
+          fields: [
+            { name: 'title', type: 'text', label: 'Tiêu đề cột', required: true },
+            {
+              name: 'type',
+              type: 'select',
+              label: 'Loại cột',
+              defaultValue: 'links',
+              options: [
+                { label: 'Thông tin Shop & Liên hệ', value: 'brand' },
+                { label: 'Danh sách liên kết', value: 'links' },
+                { label: 'Đăng ký nhận tin (Newsletter)', value: 'newsletter' },
+              ],
+            },
+            {
+              name: 'links',
+              type: 'array',
+              label: 'Các đường dẫn trong cột',
+              fields: [
+                { name: 'label', type: 'text', label: 'Tên hiển thị', required: true },
+                { name: 'href', type: 'text', label: 'Đường dẫn', required: true },
+              ],
+            },
+          ],
+        },
+        {
           name: 'homeHeroTitle',
           type: 'text',
           label: 'Trang Chủ: Tiêu đề Hero Banner',

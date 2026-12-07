@@ -491,9 +491,17 @@ export default buildConfig({
         },
         {
           name: 'primaryColor',
-          type: 'text',
-          label: 'Màu chủ đạo (Hex)',
+          type: 'select',
+          label: 'Màu chủ đạo',
           defaultValue: '#ff7f5c',
+          options: [
+            { label: '🧡 Cam San Hô (#ff7f5c)', value: '#ff7f5c' },
+            { label: '❤️ Đỏ Tươi (#ef4444)', value: '#ef4444' },
+            { label: '💙 Xanh Dương (#3b82f6)', value: '#3b82f6' },
+            { label: '💚 Xanh Lá (#10b981)', value: '#10b981' },
+            { label: '💜 Tím Pastel (#8b5cf6)', value: '#8b5cf6' },
+            { label: '🖤 Đen Sang Trọng (#111827)', value: '#111827' },
+          ],
         },
         {
           name: 'topNotice',

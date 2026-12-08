@@ -75,10 +75,54 @@ export default buildConfig({
       },
       admin: {
         useAsTitle: 'title',
-        defaultColumns: ['coverImage', 'title', 'category', 'publishedAt', 'status'],
+        defaultColumns: ['coverImage', 'title', 'vendor_id', 'status', 'submitted_by', 'publishedAt'],
       },
       access: {
-        read: () => true,
+        read: ({ req }) => {
+          if (!req.user) {
+            return { status: { equals: 'published' } };
+          }
+          const role = String((req.user as any).role || '').toLowerCase();
+          if (role === 'seller') {
+            return { submitted_by: { equals: req.user.email } };
+          }
+          return true;
+        },
+        create: ({ req }) => Boolean(req.user),
+        update: ({ req }) => {
+          if (!req.user) return false;
+          const role = String((req.user as any).role || '').toLowerCase();
+          if (role === 'seller') {
+            return { submitted_by: { equals: req.user.email } };
+          }
+          return true;
+        },
+        delete: ({ req }) => {
+          if (!req.user) return false;
+          const role = String((req.user as any).role || '').toLowerCase();
+          return role === 'admin' || role === 'editor';
+        },
+      },
+      hooks: {
+        beforeChange: [
+          ({ data, req, originalDoc }) => {
+            if (!req.user || !data) return data;
+            const role = String((req.user as any).role || '').toLowerCase();
+            if (role === 'seller') {
+              data.submitted_by = req.user.email;
+              if (data.status === 'published') {
+                data.status = 'pending';
+              }
+              data.review_note = originalDoc?.review_note || data.review_note;
+              data.approved_by = originalDoc?.approved_by || null;
+              data.approved_at = originalDoc?.approved_at || null;
+            } else if ((role === 'admin' || role === 'editor') && data.status === 'published' && originalDoc?.status !== 'published') {
+              data.approved_by = req.user.email;
+              data.approved_at = new Date().toISOString();
+            }
+            return data;
+          },
+        ],
       },
       fields: [
         {
@@ -147,12 +191,48 @@ export default buildConfig({
         {
           name: 'status',
           type: 'select',
-          label: 'Trạng thái xuất bản',
+          label: 'Trạng thái kiểm duyệt / xuất bản',
           options: [
+            { label: 'Chờ Admin duyệt (Pending)', value: 'pending' },
+            { label: 'Cần chỉnh sửa / Từ chối (Needs Revision)', value: 'needs_revision' },
             { label: 'Bản nháp (Draft)', value: 'draft' },
-            { label: 'Đã xuất bản (Published)', value: 'published' },
+            { label: 'Đã duyệt & Xuất bản (Published)', value: 'published' },
           ],
-          defaultValue: 'published',
+          defaultValue: 'pending',
+        },
+        {
+          name: 'vendor_id',
+          type: 'text',
+          label: 'Mã Gian Hàng (Vendor ID)',
+          admin: { position: 'sidebar' },
+        },
+        {
+          name: 'submitted_by',
+          type: 'text',
+          label: 'Người gửi duyệt (Email Seller)',
+          admin: { position: 'sidebar' },
+        },
+        {
+          name: 'review_note',
+          type: 'textarea',
+          label: 'Ghi chú phản hồi từ Admin (khi yêu cầu chỉnh sửa / từ chối)',
+          admin: { position: 'sidebar' },
+        },
+        {
+          name: 'approved_by',
+          type: 'text',
+          label: 'Admin duyệt bài',
+          admin: { position: 'sidebar', readOnly: true },
+        },
+        {
+          name: 'approved_at',
+          type: 'date',
+          label: 'Thời điểm duyệt',
+          admin: {
+            position: 'sidebar',
+            readOnly: true,
+            date: { pickerAppearance: 'dayAndTime' },
+          },
         },
       ],
     },
